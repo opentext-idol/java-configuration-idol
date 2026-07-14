@@ -16,7 +16,6 @@ package com.hp.autonomy.frontend.configuration.authentication;
 
 import com.autonomy.aci.client.transport.AciServerDetails;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.hp.autonomy.frontend.configuration.ConfigurationComponentTest;
 import com.hp.autonomy.frontend.configuration.server.ServerConfig;
 import org.apache.commons.io.IOUtils;
@@ -24,6 +23,7 @@ import org.springframework.boot.test.json.JacksonTester;
 import org.springframework.boot.test.json.JsonContent;
 import org.springframework.boot.test.json.ObjectContent;
 import org.springframework.core.ResolvableType;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 
@@ -35,8 +35,9 @@ import static org.junit.Assert.assertTrue;
 public class CommunityAuthenticationTest extends ConfigurationComponentTest<TestConfig> {
     @Override
     public void setUp() {
-        final ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.addMixIn(Authentication.class, Mixins.class);
+        final JsonMapper objectMapper = JsonMapper.builder()
+                .addMixIn(Authentication.class, Mixins.class)
+                .build();
         json = new JacksonTester<>(getClass(), ResolvableType.forClass(getType()), objectMapper);
     }
 
